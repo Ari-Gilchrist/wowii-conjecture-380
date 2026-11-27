@@ -13,7 +13,7 @@ This repository proves the conjecture in Lean 4 with Mathlib (v4.36.0). The proo
 
 ## Files
 
-- `Challenge.lean`: the definitions and the statement `WrittenOnTheWallII.GraphConjecture380.conjecture380`, left as `sorry`.
+- `Challenge.lean`: the definitions and the statement `WrittenOnTheWallII.GraphConjecture380.conjecture380`, with the proof deliberately omitted (Palomar's challenge format). The proof is in `Solution.lean`.
 - `Solution.lean`: the proof, which elaborates to the identical statement.
 - `W380/Tree.lean`: general lemmas about trees.
 - `PROOF.md`: the informal proof.
