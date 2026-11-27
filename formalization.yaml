@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 380: total domination, even degrees and the eccentricity of the centre of a tree"
+  description: >-
+    A Lean 4 / Mathlib proof of Conjecture 380 of E. DeLaViña's "Written on the Wall II"
+    (a conjecture of Graffiti.pc, 18 Feb 2009, status O): for every tree T on n > 2 vertices,
+    γ_t(T) ≥ |D_even(T)| / (ecc(C) − 1), where γ_t is the total domination number, C the centre,
+    ecc(C) the eccentricity of the set C (WOWII definition 52: the largest distance from a vertex
+    outside C to C) and D_even the set of vertices of even degree. The proof establishes the
+    stronger bound γ_t·(ecc(C) − 1) ≥ number of non-leaves whenever ecc(C) ≥ 2 (for ecc(C) ≤ 1,
+    i.e. stars and double stars, the right-hand side is 0 or negative). It combines a
+    double-counting bound 2γ_t ≥ (number of non-leaves) + 2 for a leaf-free minimum total
+    dominating set (the Chellali–Haynes bound) with a short distance argument for ecc(C) = 2.
+  authors:
+    - "Ari Gilchrist"
+  responsible_maintainers:
+    - "Ari Gilchrist"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Proof of Written on the Wall II Conjecture 380"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presentation of this proof, given in this repository (PROOF.md, README.md and the
+      Lean development). A search on 28 Nov 2026 of the WOWII pages (Wayback snapshots of July
+      2026, where 380 is listed as open), the Palomar registry, google-deepmind/formal-conjectures
+      (files, all WOWII issues and pull requests), GitHub and GitLab, the AI Village
+      graffiti-verification repository (which records only computational checks of 380), the
+      Kuber WOWII catalogue (status open) and the web found no earlier proof. Novelty beyond that
+      search is not established.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 380"
+    authors: ["Ermelinda DeLaViña"]
+    contributors:
+      - name: "Graffiti.pc"
+        role: "computer program that generated the conjecture"
+    id: "http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html"
+    type: "web discussion"
+    location: "Conjecture 380 (Feb. 18, 2009); definitions 52, 64, 94"
+    relationship: "background"
+    note: "Source of the conjecture and of the definitions; listed there with status O (open)."
+    author_endorsement: "not-contacted"
+  - title: "Total and paired-domination numbers of a tree"
+    authors: ["Mustapha Chellali", "Teresa W. Haynes"]
+    id: "AKCE International Journal of Graphs and Combinatorics 1 (2004) 69–75"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Contains the bound γ_t(T) ≥ (n − L + 2)/2 for trees; the counting lemma used here for the
+      case ecc(C) ≥ 3 is this bound, re-proved by a self-contained double-counting argument.
+  - title: "Graffiti.pc on the total domination number of a tree"
+    authors: ["Ermelinda DeLaViña", "Craig E. Larson", "Ryan Pepper", "Bill Waller"]
+    id: "https://www.uhd.edu/documents/academics/sciences/boca2009-dlpw.pdf"
+    type: "paper"
+    relationship: "background"
+    note: "Related results on other conjectures of the same 2009 block; not used in the proof."
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C05", "05C12"]
+
+status:
+  scope: >-
+    Complete proof of WOWII Conjecture 380 as formalised in Challenge.lean (including the
+    degenerate cases ecc(C) ≤ 1, where the right-hand side is 0 or negative).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture380.conjecture380"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code (VS Code extension)"
+      tool_setup: >-
+        Interactive agent session with shell access: Python/networkx and nauty gentreeg for
+        exhaustive computer checks, web search for the literature check, and the local Lean/Lake
+        toolchain for compiling the formalisation.
+      cost:
+        wall_time: "a few hours within a longer interactive session (28 November 2026)"
+        spend_usd: "subscription-based usage"
+        hardware: "API-only model; a laptop for Lean builds and computer search"
+      prompting_notes: >-
+        The human asked the agent to find a genuinely open problem and resolve it in Lean, after
+        checking thoroughly that nobody had done so. The agent selected the conjecture, ran the
+        novelty search, found the proof, wrote PROOF.md and the entire Lean development.
+  spend_usd: "subscription-based usage"
+  notes: >-
+    The mathematics and the Lean code were produced by an AI agent; the human author directed
+    the work.
+
+fidelity:
+  divergences: >-
+    The conjecture is not in google-deepmind/formal-conjectures, so Challenge.lean states it
+    directly from the WOWII definitions: γ_t is the least size of a set D with every vertex
+    adjacent to a vertex of D; the centre is Mathlib's SimpleGraph.center; setDist is the least
+    distance from a vertex to the set; setEcc is the largest setDist over vertices outside the
+    set (WOWII definition 52); D_even is the set of vertices of even degree. The quotient is
+    taken in ℝ, so for ecc(C) = 1 (stars, double stars) the right-hand side is 0 by Lean's
+    convention x/0 = 0 — the original statement is undefined there.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    The Lean proof compiles with no sorry, and #print axioms reports only propext,
+    Classical.choice and Quot.sound. The elaborated Challenge and Solution statements and
+    definitions (with pp.all) were compared textually and are identical.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture380"
+  statements:
+    - source: "WOWII Conjecture 380"
+      lean: "WrittenOnTheWallII.GraphConjecture380.conjecture380"
+      module: "Challenge / Solution"
+      status: "proved"
+
+acknowledgements: >-
+  The proof (informal and formal) was found and written by Claude Opus 5.5 (Anthropic), working
+  as an agent in Claude Code under the direction of Ari Gilchrist; Claude is credited here and in
+  automation.methods because Palomar reserves the authors field for humans.
